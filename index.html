@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Completa - 1015 Pokémon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e3350d;
+            --secondary-color: #ffcb05;
+            --accent-color: #2a75bb;
+            --dark-color: #333;
+            --light-color: #f8f8f8;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f1a30, #1a2a6c, #2c3e50);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--light-color);
+            position: relative;
+        }
+        
+        /* Pokébolas flotantes */
+        .pokeball {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff0000 0%, #ff0000 48%, #000 48%, #000 52%, #fff 52%, #fff 100%);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 20s infinite linear;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .pokeball::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border: 1px solid #000;
+            border-radius: 50%;
+        }
+        
+        .greatball {
+            background: linear-gradient(to bottom, #0066cc 0%, #0066cc 48%, #000 48%, #000 52%, #fff 52%, #fff 100%);
+        }
+        
+        .ultraball {
+            background: linear-gradient(to bottom, #ffcc00 0%, #ffcc00 48%, #000 48%, #000 52%, #fff 52%, #fff 100%);
+        }
+        
+        .masterball {
+            background: linear-gradient(to bottom, #cc00cc 0%, #cc00cc 48%, #000 48%, #000 52%, #fff 52%, #fff 100%);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            25% { transform: translateY(-20px) rotate(90deg); opacity: 0.6; }
+            50% { transform: translateY(0) rotate(180deg); opacity: 0.3; }
+            75% { transform: translateY(20px) rotate(270deg); opacity: 0.6; }
+            100% { transform: translateY(0) rotate(360deg); opacity: 0.3; }
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 20px 0 15px;
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 #2a75bb, 4px 4px 0 rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+            color: var(--secondary-color);
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: var(--light-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 203, 5, 0.4);
+        }
+        
+        /* Panel de Búsqueda */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            padding: 0 15px;
+        }
+        
+        .search-box {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 0 15px rgba(255, 203, 5, 0.5);
+        }
+        
+        .search-title {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--secondary-color);
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .search-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+        
+        .search-btn, .reset-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+        
+        .search-btn {
+            background: var(--accent-color);
+        }
+        
+        .reset-btn {
+            background: var(--primary-color);
+        }
+        
+        .search-btn:hover, .reset-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .search-results {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            min-height: 20px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        
+        /* Galería optimizada */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Cartas optimizadas */
+        .perspective {
+            perspective: 1000px;
+            height: 380px;
+            cursor: pointer;
+        }
+        
+        .carta_fondo {
+            height: 360px;
+            width: 240px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            transition: 0.5s;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+        }
+        
+        .carta_fondo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            border-radius: 12px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .carta_fondo::after {
+            content: "";
+            position: absolute;
+            height: 400px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            margin-left: calc((240px - 60px)/2);
+            animation: rotar 4s linear infinite;
+            visibility: hidden;
+            z-index: 2;
+        }
+        
+        .perspective:hover .carta_fondo::after {
+            visibility: visible;
+        }
+        
+        .perspective:hover .carta_fondo {
+            transform: rotateY(10deg) rotateX(5deg);
+            transition: 0.3s;
+        }
+        
+        .carta_fondo2 {
+            height: 350px;
+            width: 230px;
+            background-size: cover;
+            border-radius: 10px;
+            position: absolute;
+            z-index: 1;
+            margin-left: calc((240px - 230px)/2);
+            visibility: hidden;
+            opacity: 0.7;
+        }
+        
+        .perspective:hover .carta_fondo2 {
+            visibility: visible;
+        }
+        
+        @keyframes rotar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Estilos específicos por tipo - optimizados */
+        .carta-electric { background: linear-gradient(135deg, #F8D030, #F7D02C); }
+        .carta-fire { background: linear-gradient(135deg, #F08030, #EE8130); }
+        .carta-water { background: linear-gradient(135deg, #6390F0, #5A9DF6); }
+        .carta-grass { background: linear-gradient(135deg, #7AC74C, #78C850); }
+        .carta-psychic { background: linear-gradient(135deg, #F95587, #F85888); }
+        .carta-ice { background: linear-gradient(135deg, #98D8D8, #96D9D6); }
+        .carta-fighting { background: linear-gradient(135deg, #C03028, #C22E28); }
+        .carta-poison { background: linear-gradient(135deg, #A040A0, #A33EA1); }
+        .carta-ground { background: linear-gradient(135deg, #E0C068, #DEC16B); }
+        .carta-flying { background: linear-gradient(135deg, #A890F0, #A292F3); }
+        .carta-bug { background: linear-gradient(135deg, #A8B820, #A6B723); }
+        .carta-rock { background: linear-gradient(135deg, #B8A038, #B6A13B); }
+        .carta-ghost { background: linear-gradient(135deg, #705898, #725A9B); }
+        .carta-dragon { background: linear-gradient(135deg, #7038F8, #6E3AFB); }
+        .carta-dark { background: linear-gradient(135deg, #705848, #725A4B); }
+        .carta-steel { background: linear-gradient(135deg, #B8B8D0, #B6BAD3); }
+        .carta-fairy { background: linear-gradient(135deg, #EE99AC, #EC9BAF); }
+        .carta-normal { background: linear-gradient(135deg, #A8A878, #A6AA7B); }
+        
+        /* Carta Legendaria con efectos LED brillantes MEJORADOS */
+        .carta-legendary {
+            background: linear-gradient(135deg, #FF6B6B, #FFD166, #06D6A0, #118AB2, #073B4C);
+            box-shadow: 0 0 25px rgba(255, 107, 107, 0.7);
+        }
+        
+        .carta-legendary::before {
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.9) 0%, transparent 70%),
+                    linear-gradient(45deg, 
+                    rgba(255, 107, 107, 0.3) 0%, 
+                    rgba(255, 209, 102, 0.6) 25%, 
+                    rgba(6, 214, 160, 0.8) 50%, 
+                    rgba(17, 138, 178, 0.6) 75%, 
+                    rgba(7, 59, 76, 0.3) 100%);
+        }
+        
+        .carta-legendary .carta_fondo2 {
+            background: linear-gradient(45deg, 
+                rgba(255, 107, 107, 0.4) 0%, 
+                rgba(255, 209, 102, 0.7) 25%, 
+                rgba(6, 214, 160, 0.9) 50%, 
+                rgba(17, 138, 178, 0.7) 75%, 
+                rgba(7, 59, 76, 0.4) 100%);
+            animation: legendaryGlow 2s infinite alternate;
+        }
+        
+        @keyframes legendaryGlow {
+            0% { 
+                opacity: 0.5; 
+                filter: brightness(1) drop-shadow(0 0 5px #FF6B6B);
+            }
+            50% {
+                opacity: 0.8;
+                filter: brightness(1.5) drop-shadow(0 0 15px #FFD166);
+            }
+            100% { 
+                opacity: 0.9; 
+                filter: brightness(1.3) drop-shadow(0 0 10px #06D6A0);
+            }
+        }
+        
+        /* Efecto LED brillante adicional para cartas legendarias - MEJORADO */
+        .carta-legendary::after {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #FF6B6B, #FFD166, #06D6A0, #118AB2, #073B4C, #FF6B6B);
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0;
+            animation: ledBorder 3s infinite linear;
+        }
+        
+        .perspective:hover .carta-legendary::after {
+            opacity: 1;
+        }
+        
+        @keyframes ledBorder {
+            0% {
+                filter: hue-rotate(0deg) brightness(1.5);
+                box-shadow: 0 0 20px #FF6B6B;
+            }
+            25% {
+                filter: hue-rotate(90deg) brightness(1.5);
+                box-shadow: 0 0 20px #FFD166;
+            }
+            50% {
+                filter: hue-rotate(180deg) brightness(1.5);
+                box-shadow: 0 0 20px #06D6A0;
+            }
+            75% {
+                filter: hue-rotate(270deg) brightness(1.5);
+                box-shadow: 0 0 20px #118AB2;
+            }
+            100% {
+                filter: hue-rotate(360deg) brightness(1.5);
+                box-shadow: 0 0 20px #FF6B6B;
+            }
+        }
+        
+        /* Contenido de la carta optimizado */
+        .img_pokemon {
+            height: 150px;
+            width: 200px;
+            background-size: cover;
+            background-position: center;
+            z-index: 3;
+            position: absolute;
+            margin-left: calc((240px - 200px)/2);
+            top: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .perspective:hover .img_pokemon {
+            transform: scale(1.03);
+        }
+        
+        .nombre {
+            position: absolute;
+            z-index: 3;
+            top: 15px;
+            left: 15px;
+        }
+        
+        .nombre h2 {
+            font-size: 18px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hp {
+            position: absolute;
+            z-index: 3;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #ffcb05;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+        
+        .tipo {
+            position: absolute;
+            z-index: 3;
+            top: 50px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .tipo-badge {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+        
+        .descripcion {
+            position: absolute;
+            z-index: 3;
+            bottom: 80px;
+            left: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            line-height: 1.3;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-height: 45px;
+            overflow: hidden;
+        }
+        
+        .ataques {
+            position: absolute;
+            z-index: 3;
+            bottom: 35px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .ataque {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-align: center;
+            flex: 1;
+            margin: 0 4px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .ataque h4 {
+            font-size: 9px;
+            margin-bottom: 2px;
+            color: #ffcb05;
+        }
+        
+        .ataque p {
+            font-size: 8px;
+            color: #ddd;
+        }
+        
+        .numero {
+            position: absolute;
+            z-index: 3;
+            bottom: 12px;
+            left: 15px;
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2px 6px;
+            border-radius: 8px;
+        }
+        
+        /* Modal optimizado */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            margin: 3% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 95%;
+            max-width: 700px;
+            box-shadow: 0 0 30px rgba(255, 203, 5, 0.5);
+            border: 2px solid var(--secondary-color);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+        
+        .pokemon-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .detail-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .detail-image img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 0 15px rgba(255, 203, 5, 0.5);
+        }
+        
+        .detail-info {
+            flex: 2;
+            min-width: 250px;
+        }
+        
+        .detail-name {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .detail-id {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .detail-types {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .type-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: white;
+        }
+        
+        .detail-stats {
+            margin-top: 15px;
+        }
+        
+        .stat-bar {
+            margin-bottom: 8px;
+        }
+        
+        .stat-name {
+            display: inline-block;
+            width: 100px;
+            font-weight: bold;
+            text-transform: capitalize;
+            font-size: 0.9rem;
+        }
+        
+        .stat-value {
+            display: inline-block;
+            width: 35px;
+            text-align: right;
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-bar-container {
+            display: inline-block;
+            width: 150px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .stat-bar-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 4px;
+        }
+        
+        .detail-description {
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .detail-attacks {
+            margin-top: 15px;
+        }
+        
+        .attack-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .attack-name {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        .attack-damage {
+            background: var(--primary-color);
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .attack-description {
+            flex-grow: 1;
+            margin-left: 12px;
+            font-size: 0.8rem;
+            color: #ddd;
+        }
+        
+        /* Loading optimizado */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--secondary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 15px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mensaje de no resultados */
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            grid-column: 1 / -1;
+        }
+        
+        /* Controles de paginación */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+        
+        .page-btn {
+            padding: 8px 16px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .page-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .page-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        
+        .page-info {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        /* Responsive optimizado */
+        @media (max-width: 768px) {
+            .galeria {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .search-controls {
+                flex-direction: column;
+            }
+            
+            .filters {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .perspective {
+                height: 340px;
+            }
+            
+            .carta_fondo {
+                height: 320px;
+                width: 210px;
+            }
+            
+            .modal-content {
+                margin: 5% auto;
+                width: 98%;
+                padding: 15px;
+            }
+            
+            .pokemon-detail {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .galeria {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 12px;
+            }
+            
+            .perspective {
+                height: 300px;
+            }
+            
+            .carta_fondo {
+                height: 280px;
+                width: 170px;
+            }
+            
+            .img_pokemon {
+                height: 120px;
+                width: 140px;
+                margin-left: calc((170px - 140px)/2);
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos -->
+    <div class="rocket-r">R</div>
+    
+    <!-- Pokébolas flotantes -->
+    <div class="pokeball" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="pokeball greatball" style="top: 20%; left: 90%; animation-delay: 3s;"></div>
+    <div class="pokeball ultraball" style="top: 70%; left: 8%; animation-delay: 6s;"></div>
+    <div class="pokeball masterball" style="top: 80%; left: 85%; animation-delay: 9s;"></div>
+    <div class="pokeball" style="top: 40%; left: 3%; animation-delay: 12s;"></div>
+    <div class="pokeball greatball" style="top: 60%; left: 95%; animation-delay: 15s;"></div>
+    
+    <!-- Contenido principal -->
+    <header>
+        <h1>Pokédex Completa</h1>
+        <p class="subtitle">1015 Pokémon - Todas las generaciones</p>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-type="all">Todos</button>
+            <button class="filter-btn" data-type="fire">Fuego</button>
+            <button class="filter-btn" data-type="water">Agua</button>
+            <button class="filter-btn" data-type="grass">Planta</button>
+            <button class="filter-btn" data-type="electric">Eléctrico</button>
+            <button class="filter-btn" data-type="psychic">Psíquico</button>
+            <button class="filter-btn" data-type="legendary">Legendarios</button>
+        </div>
+    </header>
+
+    <!-- Barra de Búsqueda -->
+    <div class="search-container">
+        <div class="search-box">
+            <div class="search-title">
+                <i class="fas fa-search"></i> Buscar Pokémon
+            </div>
+            <div class="search-controls">
+                <input type="text" class="search-input" id="search-input" placeholder="Escribe el nombre o número del Pokémon...">
+                <button class="search-btn" id="search-btn">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+                <button class="reset-btn" id="reset-search">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+            <div class="search-results" id="search-results">
+                Busca entre 1015 Pokémon
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles de paginación -->
+    <div class="pagination">
+        <button class="page-btn" id="prev-page" disabled>
+            <i class="fas fa-chevron-left"></i> Anterior
+        </button>
+        <span class="page-info" id="page-info">Página 1 de 1</span>
+        <button class="page-btn" id="next-page">
+            Siguiente <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    
+    <main>
+        <div id="pokedex-container" class="galeria">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Cargando 1015 Pokémon...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para detalles del Pokémon -->
+    <div id="pokemon-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="pokemon-detail-content" class="pokemon-detail">
+                <!-- Contenido dinámico se insertará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let allPokemon = [];
+        let filteredPokemon = [];
+        let currentPage = 1;
+        const pokemonPerPage = 50;
+        const totalPokemon = 1015;
+        
+        // Pokémon legendarios (lista expandida)
+        const legendaryPokemon = [
+            144, 145, 146, 150, 151, 243, 244, 245, 249, 250, 251,
+            377, 378, 379, 380, 381, 382, 383, 384, 385, 386,
+            480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493,
+            494, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649,
+            716, 717, 718, 719, 720, 721,
+            785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802,
+            888, 889, 890, 891, 892, 893, 894, 895, 896, 897, 898
+        ];
+        
+        // Colores para tipos
+        const typeColors = {
+            normal: '#A8A878', fire: '#F08030', water: '#6890F0', electric: '#F8D030',
+            grass: '#78C850', ice: '#98D8D8', fighting: '#C03028', poison: '#A040A0',
+            ground: '#E0C068', flying: '#A890F0', psychic: '#F85888', bug: '#A8B820',
+            rock: '#B8A038', ghost: '#705898', dragon: '#7038F8', dark: '#705848',
+            steel: '#B8B8D0', fairy: '#EE99AC'
+        };
+        
+        // Sistema de Búsqueda
+        function initSearchSystem() {
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const resetBtn = document.getElementById('reset-search');
+            const searchResults = document.getElementById('search-results');
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+            resetBtn.addEventListener('click', resetSearch);
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                
+                if (searchTerm === '') {
+                    resetSearch();
+                    return;
+                }
+                
+                const results = allPokemon.filter(pokemon => {
+                    return pokemon.name.toLowerCase().includes(searchTerm) || 
+                           pokemon.id.toString().includes(searchTerm) ||
+                           pokemon.spanishName.toLowerCase().includes(searchTerm);
+                });
+                
+                if (results.length > 0) {
+                    searchResults.textContent = `Encontrados ${results.length} Pokémon`;
+                    filteredPokemon = results;
+                    currentPage = 1;
+                    displayCurrentPage();
+                    updatePagination();
+                } else {
+                    searchResults.textContent = 'No se encontraron Pokémon';
+                    displayNoResults();
+                }
+            }
+            
+            function resetSearch() {
+                searchInput.value = '';
+                searchResults.textContent = '1015 Pokémon disponibles';
+                filteredPokemon = [...allPokemon];
+                currentPage = 1;
+                displayCurrentPage();
+                updatePagination();
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-type="all"]').classList.add('active');
+            }
+        }
+        
+        // Sistema de Paginación
+        function initPagination() {
+            const prevBtn = document.getElementById('prev-page');
+            const nextBtn = document.getElementById('next-page');
+            const pageInfo = document.getElementById('page-info');
+            
+            function updatePagination() {
+                const totalPages = Math.ceil(filteredPokemon.length / pokemonPerPage);
+                pageInfo.textContent = `Página ${currentPage} de ${totalPages}`;
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+            }
+            
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayCurrentPage();
+                    updatePagination();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredPokemon.length / pokemonPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayCurrentPage();
+                    updatePagination();
+                }
+            });
+            
+            updatePagination();
+        }
+        
+        // Cargar Pokémon de forma optimizada
+        async function loadAllPokemon() {
+            try {
+                console.log('Iniciando carga de 1015 Pokémon...');
+                
+                const pokemonPromises = [];
+                
+                // Crear promesas para todos los Pokémon
+                for (let id = 1; id <= totalPokemon; id++) {
+                    pokemonPromises.push(createPokemonData(id));
+                    
+                    // Agrupar en lotes para no sobrecargar
+                    if (id % 50 === 0) {
+                        await new Promise(resolve => setTimeout(resolve, 100));
+                    }
+                }
+                
+                // Esperar a que todas las promesas se resuelvan
+                const results = await Promise.allSettled(pokemonPromises);
+                
+                // Filtrar solo los Pokémon que se cargaron correctamente
+                allPokemon = results
+                    .filter(result => result.status === 'fulfilled')
+                    .map(result => result.value)
+                    .filter(pokemon => pokemon !== null);
+                
+                filteredPokemon = [...allPokemon];
+                
+                document.querySelector('.loading').style.display = 'none';
+                console.log(`Cargados ${allPokemon.length} Pokémon correctamente`);
+                
+                displayCurrentPage();
+                initPagination();
+                
+            } catch (error) {
+                console.error('Error cargando Pokémon:', error);
+                document.querySelector('.loading').innerHTML = 
+                    '<p>Error al cargar los Pokémon. Recarga la página.</p>';
+            }
+        }
+        
+        // Crear datos de Pokémon individual
+        async function createPokemonData(id) {
+            try {
+                const imageUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+                
+                // Intentar obtener datos de la API
+                const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/`);
+                if (!response.ok) throw new Error('Pokémon no encontrado');
+                
+                const data = await response.json();
+                
+                const types = data.types.map(typeInfo => typeInfo.type.name);
+                const stats = data.stats.map(statInfo => ({
+                    name: statInfo.stat.name,
+                    value: statInfo.base_stat
+                }));
+                
+                // Obtener información en español
+                let description = "Un Pokémon misterioso.";
+                let spanishName = data.name;
+                
+                try {
+                    const speciesResponse = await fetch(data.species.url);
+                    const speciesData = await speciesResponse.json();
+                    
+                    const flavorTextEntry = speciesData.flavor_text_entries?.find(
+                        entry => entry.language.name === 'es'
+                    );
+                    
+                    if (flavorTextEntry) {
+                        description = flavorTextEntry.flavor_text.replace(/\n/g, ' ');
+                    }
+                    
+                    const spanishNameEntry = speciesData.names?.find(
+                        name => name.language.name === 'es'
+                    );
+                    
+                    if (spanishNameEntry) {
+                        spanishName = spanishNameEntry.name;
+                    }
+                } catch (e) {
+                    console.log(`No se pudo obtener información en español para ${id}`);
+                }
+                
+                return {
+                    id: id,
+                    name: data.name,
+                    spanishName: spanishName,
+                    imageUrl: imageUrl,
+                    types: types,
+                    stats: stats,
+                    description: description,
+                    hp: data.stats[0]?.base_stat || 50,
+                    isLegendary: legendaryPokemon.includes(id),
+                    attacks: generarAtaques(types[0]),
+                    detailsData: data
+                };
+                
+            } catch (error) {
+                console.warn(`Pokémon ${id} no disponible:`, error.message);
+                // Retornar datos básicos
+                return {
+                    id: id,
+                    name: `pokemon-${id}`,
+                    spanishName: `Pokémon ${id}`,
+                    imageUrl: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`,
+                    types: ['normal'],
+                    stats: [],
+                    description: "Información no disponible temporalmente",
+                    hp: 50,
+                    isLegendary: legendaryPokemon.includes(id),
+                    attacks: generarAtaques('normal'),
+                    detailsData: null
+                };
+            }
+        }
+        
+        // Generar ataques para las cartas
+        function generarAtaques(tipo) {
+            const ataques = {
+                fire: [
+                    { name: "Llamarada", damage: 90, description: "Quema al oponente" },
+                    { name: "Ascuas", damage: 40, description: "Ataque rápido" }
+                ],
+                water: [
+                    { name: "Hidrobomba", damage: 110, description: "Potente ataque acuático" },
+                    { name: "Pistola Agua", damage: 40, description: "Disparo preciso" }
+                ],
+                grass: [
+                    { name: "Latigazo", damage: 45, description: "Golpe con lianas" },
+                    { name: "Hoja Afilada", damage: 55, description: "Corte con hojas" }
+                ],
+                electric: [
+                    { name: "Impactrueno", damage: 80, description: "Puede paralizar" },
+                    { name: "Rayo", damage: 60, description: "Ataque eléctrico" }
+                ],
+                psychic: [
+                    { name: "Psíquico", damage: 90, description: "Ataque mental" },
+                    { name: "Confusión", damage: 50, description: "Desorienta al rival" }
+                ],
+                ice: [
+                    { name: "Ventisca", damage: 110, description: "Tormenta de hielo" },
+                    { name: "Rayo Hielo", damage: 90, description: "Rayo congelante" }
+                ]
+            };
+            
+            return ataques[tipo] || [
+                { name: "Placaje", damage: 40, description: "Ataque básico" },
+                { name: "Ataque Rápido", damage: 30, description: "Golpe veloz" }
+            ];
+        }
+        
+        // Obtener clase de carta según el tipo
+        function obtenerClaseCarta(pokemon) {
+            if (pokemon.isLegendary) return "carta-legendary";
+            
+            const tipoPrincipal = pokemon.types[0];
+            switch(tipoPrincipal) {
+                case 'fire': return "carta-fire";
+                case 'water': return "carta-water";
+                case 'grass': return "carta-grass";
+                case 'electric': return "carta-electric";
+                case 'psychic': return "carta-psychic";
+                case 'ice': return "carta-ice";
+                case 'fighting': return "carta-fighting";
+                case 'poison': return "carta-poison";
+                case 'ground': return "carta-ground";
+                case 'flying': return "carta-flying";
+                case 'bug': return "carta-bug";
+                case 'rock': return "carta-rock";
+                case 'ghost': return "carta-ghost";
+                case 'dragon': return "carta-dragon";
+                case 'dark': return "carta-dark";
+                case 'steel': return "carta-steel";
+                case 'fairy': return "carta-fairy";
+                default: return "carta-normal";
+            }
+        }
+        
+        // Mostrar página actual
+        function displayCurrentPage() {
+            const contenedor = document.getElementById('pokedex-container');
+            contenedor.innerHTML = '';
+            
+            if (filteredPokemon.length === 0) {
+                displayNoResults();
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * pokemonPerPage;
+            const endIndex = startIndex + pokemonPerPage;
+            const pokemonToShow = filteredPokemon.slice(startIndex, endIndex);
+            
+            pokemonToShow.forEach(pokemon => {
+                crearTarjetaPokemon(pokemon);
+            });
+        }
+        
+        function displayNoResults() {
+            const container = document.getElementById('pokedex-container');
+            container.innerHTML = '';
+            
+            const noResults = document.createElement('div');
+            noResults.className = 'no-results';
+            noResults.innerHTML = `
+                <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                <h3>No se encontraron Pokémon</h3>
+                <p>Intenta con otro nombre o número</p>
+            `;
+            
+            container.appendChild(noResults);
+        }
+        
+        // Crear tarjeta Pokémon
+        function crearTarjetaPokemon(pokemon) {
+            const contenedor = document.getElementById('pokedex-container');
+            
+            // Crear elementos
+            const perspective = document.createElement('div');
+            perspective.className = 'perspective';
+            
+            const cartaFondo = document.createElement('div');
+            cartaFondo.className = `carta_fondo ${obtenerClaseCarta(pokemon)}`;
+            
+            const cartaFondo2 = document.createElement('div');
+            cartaFondo2.className = `carta_fondo2 ${obtenerClaseCarta(pokemon)}`;
+            
+            const imgPokemon = document.createElement('div');
+            imgPokemon.className = 'img_pokemon';
+            imgPokemon.style.backgroundImage = `url('${pokemon.imageUrl}')`;
+            
+            const nombreDiv = document.createElement('div');
+            nombreDiv.className = 'nombre';
+            nombreDiv.innerHTML = `<h2>${pokemon.spanishName}</h2>`;
+            
+            const hpDiv = document.createElement('div');
+            hpDiv.className = 'hp';
+            hpDiv.textContent = `HP ${pokemon.hp}`;
+            
+            const tipoDiv = document.createElement('div');
+            tipoDiv.className = 'tipo';
+            
+            // Añadir badges para cada tipo
+            pokemon.types.forEach(type => {
+                const tipoBadge = document.createElement('div');
+                tipoBadge.className = 'tipo-badge';
+                tipoBadge.textContent = type.toUpperCase();
+                tipoBadge.style.backgroundColor = typeColors[type] || '#A8A878';
+                tipoDiv.appendChild(tipoBadge);
+            });
+            
+            const descripcionDiv = document.createElement('div');
+            descripcionDiv.className = 'descripcion';
+            descripcionDiv.textContent = pokemon.description.length > 100 ? 
+                pokemon.description.substring(0, 100) + '...' : pokemon.description;
+            
+            const ataquesDiv = document.createElement('div');
+            ataquesDiv.className = 'ataques';
+            
+            pokemon.attacks.forEach(ataque => {
+                const ataqueDiv = document.createElement('div');
+                ataqueDiv.className = 'ataque';
+                ataqueDiv.innerHTML = `
+                    <h4>${ataque.name}</h4>
+                    <p>${ataque.damage} DMG</p>
+                `;
+                ataquesDiv.appendChild(ataqueDiv);
+            });
+            
+            const numeroDiv = document.createElement('div');
+            numeroDiv.className = 'numero';
+            numeroDiv.textContent = `#${pokemon.id.toString().padStart(3, '0')}`;
+            
+            // Ensamblar carta
+            cartaFondo.appendChild(cartaFondo2);
+            cartaFondo.appendChild(imgPokemon);
+            cartaFondo.appendChild(nombreDiv);
+            cartaFondo.appendChild(hpDiv);
+            cartaFondo.appendChild(tipoDiv);
+            cartaFondo.appendChild(descripcionDiv);
+            cartaFondo.appendChild(ataquesDiv);
+            cartaFondo.appendChild(numeroDiv);
+            
+            perspective.appendChild(cartaFondo);
+            
+            // Añadir evento de clic para mostrar detalles
+            perspective.addEventListener('click', () => {
+                mostrarDetallesPokemon(pokemon);
+            });
+            
+            contenedor.appendChild(perspective);
+        }
+        
+        // Mostrar detalles del Pokémon en modal
+        function mostrarDetallesPokemon(pokemon) {
+            const modal = document.getElementById('pokemon-modal');
+            const content = document.getElementById('pokemon-detail-content');
+            
+            // Crear contenido del modal
+            content.innerHTML = `
+                <div class="detail-image">
+                    <img src="${pokemon.imageUrl}" alt="${pokemon.spanishName}">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">${pokemon.spanishName}</h2>
+                    <div class="detail-id">#${pokemon.id.toString().padStart(3, '0')}</div>
+                    
+                    <div class="detail-types">
+                        ${pokemon.types.map(type => `
+                            <div class="type-badge" style="background-color: ${typeColors[type] || '#A8A878'}">
+                                ${type.toUpperCase()}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="detail-description">
+                        <p>${pokemon.description}</p>
+                    </div>
+                    
+                    <div class="detail-stats">
+                        <h3>Estadísticas Base</h3>
+                        ${pokemon.stats.map(stat => `
+                            <div class="stat-bar">
+                                <span class="stat-name">${stat.name.replace('-', ' ')}:</span>
+                                <span class="stat-value">${stat.value}</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar-fill" style="width: ${Math.min(stat.value, 150) / 150 * 100}%"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="detail-attacks">
+                        <h3>Ataques</h3>
+                        ${pokemon.attacks.map(ataque => `
+                            <div class="attack-item">
+                                <div class="attack-name">${ataque.name}</div>
+                                <div class="attack-damage">${ataque.damage} DMG</div>
+                                <div class="attack-description">${ataque.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Mostrar modal
+            modal.style.display = 'block';
+        }
+        
+        // Configurar modal
+        function configurarModal() {
+            const modal = document.getElementById('pokemon-modal');
+            const closeBtn = document.querySelector('.close-modal');
+            
+            // Cerrar modal al hacer clic en la X
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Cerrar modal al hacer clic fuera del contenido
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Filtrar Pokémon por tipo
+        function configurarFiltros() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remover clase active de todos los botones
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Añadir clase active al botón clickeado
+                    button.classList.add('active');
+                    
+                    const tipo = button.getAttribute('data-type');
+                    
+                    if (tipo === 'all') {
+                        filteredPokemon = [...allPokemon];
+                    } else if (tipo === 'legendary') {
+                        filteredPokemon = allPokemon.filter(pokemon => 
+                            pokemon.isLegendary
+                        );
+                    } else {
+                        filteredPokemon = allPokemon.filter(pokemon => 
+                            pokemon.types.includes(tipo)
+                        );
+                    }
+                    
+                    currentPage = 1;
+                    displayCurrentPage();
+                    updatePagination();
+                    
+                    // Actualizar mensaje de búsqueda
+                    const searchResults = document.getElementById('search-results');
+                    if (tipo === 'all') {
+                        searchResults.textContent = 'Mostrando todas las cartas';
+                    } else if (tipo === 'legendary') {
+                        searchResults.textContent = 'Mostrando Pokémon Legendarios';
+                    } else {
+                        searchResults.textContent = `Filtrando por tipo: ${tipo}`;
+                    }
+                });
+            });
+        }
+        
+        // Actualizar paginación
+        function updatePagination() {
+            const prevBtn = document.getElementById('prev-page');
+            const nextBtn = document.getElementById('next-page');
+            const pageInfo = document.getElementById('page-info');
+            
+            const totalPages = Math.ceil(filteredPokemon.length / pokemonPerPage);
+            pageInfo.textContent = `Página ${currentPage} de ${totalPages}`;
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            initSearchSystem();
+            loadAllPokemon();
+            configurarFiltros();
+            configurarModal();
+            initPagination();
+        });
+    </script>
+</body>
+</html>
